@@ -3,7 +3,7 @@
 ## Arquitetura
 
 ```
-  PC1 (192.168.20.171)          PC2 (192.168.20.103)
+  PC1 (192.168.1.11)          PC2 (192.168.1.12)
   ┌────────────────┐            ┌────────────────┐
   │  agent.py      │            │  agent.py      │
   │  porta 9100    │            │  porta 9100    │
@@ -13,7 +13,7 @@
                      │
           ┌──────────▼──────────┐
           │  Servidor           │
-          │  192.168.20.174     │
+          │  192.168.1.10     │
           │  servidor.py        │
           │  porta 5000         │
           │  (Dashboard Web)    │
@@ -28,7 +28,7 @@
 pip3 install psutil
 ```
 
-### No servidor (192.168.20.174):
+### No servidor (192.168.1.10):
 
 ```bash
 pip3 install flask flask-socketio requests
@@ -44,10 +44,10 @@ pip3 install flask flask-socketio requests
 ### 1. Inicie o agente em cada PC:
 
 ```bash
-# No PC1 (192.168.20.171):
+# No PC1 (192.168.1.11):
 python3 agent.py
 
-# No PC2 (192.168.20.103):
+# No PC2 (192.168.1.12):
 python3 agent.py
 ```
 
@@ -59,13 +59,13 @@ python3 agent.py --interface eth0
 ### 2. Inicie o servidor/dashboard:
 
 ```bash
-# No servidor (192.168.20.174):
+# No servidor (192.168.1.11):
 python3 servidor.py
 ```
 
 ### 3. Abra o dashboard:
 
-Acesse `http://192.168.20.174:5000` em qualquer navegador da rede.
+Acesse `http://192.168.1.10:5000` em qualquer navegador da rede.
 
 ### 4. Execute os testes de comparação:
 
@@ -92,16 +92,16 @@ dd if=/dev/zero of=arq1gb.dat bs=1M count=1024
 
 2. Copie o arquivo para o outro computador
 ```bash
-scp arq1gb.dat mvdiogo@192.168.20.103:/home/mvdiogo/Downloadsls -la
+scp arq1gb.dat usuario@192.168.1.11:/home/usuario/Downloads
 ```
 
 ## Verificação rápida
 
 Teste se os agentes estão funcionando:
 ```bash
-curl http://192.168.20.171:9100/health
-curl http://192.168.20.103:9100/health
-curl http://192.168.20.171:9100/stats
+curl http://192.168.1.11:9100/health
+curl http://192.168.1.12:9100/health
+curl http://192.168.1.11:9100/stats
 ```
 
 ## Problemas comuns
